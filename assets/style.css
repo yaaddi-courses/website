@@ -133,6 +133,10 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .foot nav a { color: var(--muted); text-decoration: none; }
 .foot nav a:hover { color: var(--accent-text); text-decoration: underline; }
 .site-footer p a { color: var(--muted); }
+.social { display: flex; flex-wrap: wrap; gap: 12px; }
+.social a { display: inline-flex; border-radius: 50%; }
+.social img { display: block; width: 32px; height: 32px; }
+.social a:hover img, .social a:focus-visible img { opacity: 0.85; }
 .small { font-size: 0.82rem; }
 
 /* Help center and text pages */
