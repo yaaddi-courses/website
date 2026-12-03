@@ -207,3 +207,7 @@ code { font-family: var(--font-mono); background: var(--bg-alt); border: 1px sol
   .consent-text { flex-basis: 100%; }
   .consent-buttons { margin-left: auto; }
 }
+
+/* get/: the shared-link page is centred */
+.final img { margin-inline: auto; }
+.final .cta { justify-content: center; }
