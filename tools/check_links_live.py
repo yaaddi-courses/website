@@ -55,9 +55,9 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
     try:
         with OPENER.open(req, timeout=20) as r:
-            return r.status, dict(r.headers), r.read(200_000)
+            return r.status, r.headers, r.read(200_000)  # headers: case-insensitive lookup
     except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers), b""
+        return e.code, e.headers, b""
     except Exception as e:  # network errors are reported, not raised
         return 0, {"error": str(e)}, b""
 

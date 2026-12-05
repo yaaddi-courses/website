@@ -27,6 +27,7 @@ CATEGORIES = [
 ]
 
 PLAY = "https://play.google.com/store/apps/details?id=com.yaaddi.app"
+APP_STORE = "https://apps.apple.com/app/id6839473485"
 
 ARTICLES = [
     # ------------------------------------------------------------------ Get started
@@ -34,12 +35,12 @@ ARTICLES = [
         "slug": "is-yaaddi-free",
         "category": "get-started",
         "title": "Is Yaaddi free?",
-        "summary": "Yes. Yaaddi is free on Google Play, has no ads and needs no account. The courses in the Course Library are free too.",
+        "summary": "Yes. Yaaddi is free on Google Play and the App Store, has no ads and needs no account. The courses in the Course Library are free too.",
         "sections": [
-            ("What you get", "<ul><li>The Yaaddi app, free to download from <a href=\"" + PLAY + "\" rel=\"noopener\">Google Play</a></li><li>Every course in the in-app Course Library, which you can also browse on <a href=\"https://courses.yaaddi.com/\" rel=\"noopener\">courses.yaaddi.com</a></li><li>No ads and no account to create</li></ul>"),
+            ("What you get", "<ul><li>The Yaaddi app, free to download from <a href=\"" + PLAY + "\" rel=\"noopener\">Google Play</a> or the <a href=\"" + APP_STORE + "\" rel=\"noopener\">App Store</a></li><li>Every course in the in-app Course Library, which you can also browse on <a href=\"https://courses.yaaddi.com/\" rel=\"noopener\">courses.yaaddi.com</a></li><li>No ads and no account to create</li></ul>"),
         ],
         "notes": [
-            "Yaaddi runs on Android. It is available from Google Play.",
+            "Yaaddi runs on Android phones and iPhones.",
             "Your courses and progress are stored on your phone. See <a href=\"../privacy-and-your-data/\">Where does Yaaddi store my data?</a>",
         ],
         "faq": [
@@ -47,7 +48,7 @@ ARTICLES = [
         ],
         "related": ["install-a-course", "use-offline", "privacy-and-your-data"],
         "images": {},
-        "updated": "2026-11-18",
+        "updated": "2026-12-03",
     },
     {
         "slug": "install-a-course",
@@ -55,7 +56,7 @@ ARTICLES = [
         "title": "How to install a course in Yaaddi",
         "summary": "Open the Course Library from the Learn tab, find a course and tap Install. The course downloads to your phone and appears on the Learn tab, ready to study offline.",
         "steps": [
-            ("Open the <strong>Learn</strong> tab and tap the <strong>Course Library</strong> button (the shop icon at the top right). On a fresh install you can also tap <strong>Browse course library</strong>.", "library"),
+            ("Open the <strong>Learn</strong> tab and tap the <strong>Course Library</strong> button (the shop icon at the top right). On a fresh install you can also tap <strong>Install a course from Library</strong>.", "library"),
             ("Scroll the list or type in <strong>Search courses</strong>. Tap a tag, such as <em>python</em> or <em>ai</em>, to filter. <strong>Read more</strong> shows the full description and what is inside.", None),
             ("Tap <strong>Install</strong> on the course you want. The app shows <em>Downloading</em>, <em>Reading course</em> and <em>Saving course</em>, then the button changes to <strong>Installed</strong>.", None),
             ("Go back to the <strong>Learn</strong> tab. Tap the course card to open its map and start with the first deck.", "learn-courses"),

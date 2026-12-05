@@ -89,6 +89,25 @@ def target_for(page_path, ref):
     return candidate / "index.html" if candidate.is_dir() else candidate
 
 
+def broken_refs(path, page, parsed):
+    """Internal links, assets and anchors must exist (external and mailto links are skipped)."""
+    rel = path.relative_to(ROOT).as_posix()
+    found = []
+    for ref in page.refs:
+        scheme = urlparse(ref).scheme
+        if scheme == "http":
+            found.append(f"{rel}: insecure link {ref}")
+        if scheme in ("http", "https", "mailto", "data") or not ref:
+            continue
+        base, _, frag = ref.partition("#")
+        other = target_for(path, base) if base else path
+        if base and not other.exists():
+            found.append(f"{rel}: broken link {ref}")
+        elif frag and other in parsed and frag not in parsed[other].ids:
+            found.append(f"{rel}: link {ref} points to a missing anchor")
+    return found
+
+
 def main():
     for rel in stale():
         fail(f"{rel} is out of date with tools/help_content.py or build_help.py: run python tools/build_help.py")
@@ -141,23 +160,8 @@ def main():
             if key not in page.meta:
                 fail(f"{rel}: missing {key}")
 
-    # Internal links and assets must exist (external and mailto links are skipped).
     for path, page in parsed.items():
-        rel = path.relative_to(ROOT).as_posix()
-        for ref in page.refs:
-            parsed_url = urlparse(ref)
-            if parsed_url.scheme in ("http", "https", "mailto", "data") or ref.startswith("#") or not ref:
-                if parsed_url.scheme == "http":
-                    fail(f"{rel}: insecure link {ref}")
-                continue
-            if not target_for(path, ref).exists():
-                fail(f"{rel}: broken link {ref}")
-        for ref in page.refs:
-            if "#" in ref and urlparse(ref).scheme == "" and not ref.startswith("#"):
-                base, frag = ref.split("#", 1)
-                other = target_for(path, base or ".") if base else path
-                if other in parsed and frag and frag not in parsed[other].ids:
-                    fail(f"{rel}: link {ref} points to a missing anchor")
+        errors.extend(broken_refs(path, page, parsed))
 
     # The sitemap must list exactly the indexable pages.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")

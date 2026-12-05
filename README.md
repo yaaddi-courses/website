@@ -1,6 +1,6 @@
 # Yaaddi website
 
-The landing page for [Yaaddi](https://yaaddi.com), a free learning app on Google Play. Plain static HTML and CSS. No build step on deploy and no external requests, except optional Google Analytics that loads only after a visitor clicks Accept.
+The landing page for [Yaaddi](https://yaaddi.com), a free learning app on Google Play and the App Store. Plain static HTML and CSS. No build step on deploy and no external requests, except optional Google Analytics that loads only after a visitor clicks Accept.
 
 Courses live in a separate site: [courses.yaaddi.com](https://courses.yaaddi.com).
 
@@ -14,6 +14,7 @@ Courses live in a separate site: [courses.yaaddi.com](https://courses.yaaddi.com
 | `help/` | Help center: a hub and one how-to article per page (generated, see below) |
 | `privacy/` | Website privacy and analytics page (generated) |
 | `assets/analytics.js` | Consent banner and Google Analytics 4 (off until a Measurement ID is set) |
+| `get/`, `assets/get.js` | The one link to share (`yaaddi.com/get/`): a phone goes to its own store, a computer sees both buttons (`noindex`) |
 | `404.html` | Not-found page (`noindex`) |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler files (the sitemap and `llms.txt` are generated) |
 | `CNAME` | Custom domain for GitHub Pages: `yaaddi.com` |
@@ -21,7 +22,8 @@ Courses live in a separate site: [courses.yaaddi.com](https://courses.yaaddi.com
 | `tools/help_content.py` | The text of every help article (edit here) |
 | `tools/build_help.py` | Builds `help/`, `privacy/`, `sitemap.xml` and `llms.txt` from the content |
 | `tools/capture_help_shots.cjs`, `tools/make_help_images.py` | Capture help screenshots from the running app, convert to WebP |
-| `tools/check_site.py` | Pre-push checks: titles, descriptions, canonicals, links, alt text, JSON-LD, CSP, sitemap |
+| `tools/check_site.py` | Pre-push checks: titles, descriptions, canonicals, links and anchors, alt text, JSON-LD, CSP, sitemap |
+| `tools/test_review_tools.py` | Tests for the tools and `analytics.js`: `python -m unittest discover -s tools -p "test_*.py"` (the script tests need Node) |
 | `tools/check_links_live.py`, `tools/scan_claims.py` | Live link check (follows redirects, shows final page titles) and a scan for promises to verify |
 
 ## Edit and preview
@@ -32,7 +34,7 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8765/>. You can also open `index.html` directly in a browser: the page uses relative paths, so it works both ways. Only `404.html` uses root paths (`/assets/...`), because it is served from any URL depth on the live site.
 
-When the page content changes, update `lastmod` in `sitemap.xml`. If the FAQ text changes, change the matching `FAQPage` entries in the JSON-LD in `index.html`; Google expects the structured data to match what visitors see.
+When the home page, hub or privacy page content changes, update `SITE_UPDATED` in `tools/build_help.py` and rebuild (`sitemap.xml` is generated; do not edit it). If the FAQ text changes, change the matching `FAQPage` entries in the JSON-LD in `index.html`; Google expects the structured data to match what visitors see.
 
 The Content-Security-Policy is identical on every page and defined once in `tools/build_help.py`; `check_site.py` fails if a page drifts.
 
@@ -48,12 +50,12 @@ Run the whole review (links, over-promising, SEO and LLM checks, accuracy agains
 
 ## Google Analytics 4
 
-Analytics is off until a Measurement ID is set. No banner, cookies or requests happen while it is empty.
+The Measurement ID is set in `GA_ID` in `assets/analytics.js`, so analytics is on (after Accept). While `GA_ID` is empty there is no banner, cookie or request. To set it up again:
 
 1. In [Google Analytics](https://analytics.google.com/), create a property, then a **Web** data stream for `https://yaaddi.com`. Copy the Measurement ID (`G-XXXXXXXXXX`).
 2. Admin → Data collection and modification → Data retention: set event data retention to **14 months** (the privacy page promises no more than that). Leave Google signals off.
 3. Put the ID in `GA_ID` in `assets/analytics.js`, run `python tools/check_site.py`, commit and push.
-4. Confirm: open the site, accept the banner, and look for your visit in Reports → Realtime. Events sent after consent: `play_store_click`, `courses_site_click`, `support_email_click` (each with `link_location`). In Admin → Events, mark `play_store_click` as a key event.
+4. Confirm: open the site, accept the banner, and look for your visit in Reports → Realtime. Events sent after consent: `play_store_click`, `app_store_click`, `courses_site_click`, `support_email_click` (each with `link_location`). In Admin → Events, mark `play_store_click` as a key event.
 5. Link Search Console to the property (Admin → Product links) to see which searches lead to help pages.
 
 Visitors who decline, or whose browser sends Do Not Track or Global Privacy Control, are not measured, so expect GA numbers to be lower than real traffic. `courses.yaaddi.com/privacy/` describes the app only; add a one-line pointer to `yaaddi.com/privacy/` there if you want the two linked.

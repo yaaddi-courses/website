@@ -46,6 +46,8 @@
 
   var loaded = false;
   function enable() {
+    if (privacySignal()) return;
+    win['ga-disable-' + GA_ID] = false;
     gtag('consent', 'update', { analytics_storage: 'granted' });
     if (loaded) return;
     loaded = true;
@@ -58,6 +60,7 @@
   }
 
   function disable() {
+    win['ga-disable-' + GA_ID] = true; // stops an already loaded gtag.js from sending anything
     gtag('consent', 'update', { analytics_storage: 'denied' });
     // Remove the Google Analytics cookies that were set while the visitor had accepted.
     var host = location.hostname;
@@ -75,12 +78,13 @@
 
   /* Events: only after consent. Names are lowercase snake_case; no personal data is attached. */
   function trackClick(event) {
-    if (readChoice() !== 'granted' || typeof event.target.closest !== 'function') return;
+    if (privacySignal() || readChoice() !== 'granted' || typeof event.target.closest !== 'function') return;
     var link = event.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');
     var where = link.getAttribute('data-where') || 'page';
     if (href.indexOf('play.google.com') !== -1) gtag('event', 'play_store_click', { link_location: where });
+    else if (href.indexOf('apps.apple.com') !== -1) gtag('event', 'app_store_click', { link_location: where });
     else if (href.indexOf('courses.yaaddi.com') !== -1) gtag('event', 'courses_site_click', { link_location: where });
     else if (href.indexOf('mailto:') === 0) gtag('event', 'support_email_click', { link_location: where });
   }
@@ -103,7 +107,7 @@
     if (text) node.textContent = text;
     return node;
   }
-  function showBanner() {
+  function showBanner(takeFocus) {
     if (banner) return;
     banner = el('section', { class: 'consent', 'aria-label': 'Analytics choice' });
     var text = el('p', { class: 'consent-text' }, 'Do you accept cookies? ');
@@ -119,19 +123,20 @@
     banner.appendChild(text);
     banner.appendChild(buttons);
     doc.body.appendChild(banner);
+    if (takeFocus) decline.focus(); // reopened from the button: move keyboard users to it
   }
 
   /* Elements with data-consent-settings: shown only when analytics is configured, reopen the banner. */
   function syncSettingsControls() {
     var state = readChoice() === 'granted' ? 'accepted' : 'declined';
     doc.querySelectorAll('[data-consent-status]').forEach(function (n) {
-      n.textContent = privacySignal() && readChoice() === null ? 'declined (your browser sends a privacy signal)' : state;
+      n.textContent = privacySignal() ? 'declined (your browser sends a privacy signal)' : state;
     });
   }
   function wireSettingsControls() {
     doc.querySelectorAll('[data-consent-settings]').forEach(function (n) {
-      n.hidden = false;
-      n.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+      n.hidden = privacySignal(); // nothing to change while the browser says no
+      n.addEventListener('click', function (e) { e.preventDefault(); showBanner(true); });
     });
     syncSettingsControls();
   }
@@ -140,8 +145,9 @@
     doc.addEventListener('click', trackClick);
     wireSettingsControls();
     var choice = readChoice();
-    if (choice === 'granted') enable();
-    else if (choice === null && !privacySignal()) showBanner();
+    if (privacySignal()) disable(); // also clears cookies from an earlier Accept
+    else if (choice === 'granted') enable();
+    else if (choice === null) showBanner();
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

@@ -9,11 +9,11 @@ import json
 import re
 from pathlib import Path
 
-from help_content import ARTICLES, BY_SLUG, CATEGORIES, PLAY
+from help_content import APP_STORE, ARTICLES, BY_SLUG, CATEGORIES, PLAY
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://yaaddi.com"
-SITE_UPDATED = "2026-11-18"  # bump when the hub, privacy page or home page content changes
+SITE_UPDATED = "2026-12-03"  # bump when the hub, privacy page or home page content changes
 
 # One policy for every page. Google domains are allowed so analytics can run once a Measurement ID is
 # set in assets/analytics.js; while it is empty nothing contacts them.
@@ -101,7 +101,7 @@ def head(*, title, description, path, up, schema, og_type="website", robots="ind
         <a href="{up}#features">Features</a>
         <a href="https://courses.yaaddi.com/" data-where="header" rel="noopener">Courses</a>
         <a class="keep" href="{up}help/">Help</a>
-        <a class="btn btn-small" href="{PLAY}" data-where="header" rel="noopener">Get the app</a>
+        <a class="btn btn-small" href="{up}#get" data-where="header">Get the app</a>
       </nav>
     </div>
   </header>
@@ -128,7 +128,7 @@ def foot(up):
         <a href="https://www.facebook.com/profile.php?id=1506908785830387" data-where="footer" rel="noopener me" aria-label="Yaaddi on Facebook"><img src="{up}assets/img/social/facebook.png" alt="" width="32" height="32" loading="lazy"></a>
         <a href="https://www.linkedin.com/company/144190245" data-where="footer" rel="noopener me" aria-label="Yaaddi on LinkedIn"><img src="{up}assets/img/social/linkedin.png" alt="" width="32" height="32" loading="lazy"></a>
       </div>
-      <p class="small">Google Play is a trademark of Google LLC. Yaaddi is not affiliated with or endorsed by Google.</p>
+      <p class="small">Google Play is a trademark of Google LLC. App Store is a trademark of Apple Inc. Yaaddi is not affiliated with or endorsed by Google or Apple.</p>
     </div>
   </footer>
 </body>
@@ -193,7 +193,7 @@ def article_page(a):
     out.append('\n  <main id="main">\n    <article class="wrap narrow article">\n      <div class="help-head">\n')
     out.append(f"        {crumbs_html(trail, up)}\n        <h1>{esc(a['title'])}</h1>\n")
     out.append(f'        <p class="summary"><strong>Short answer</strong>{a["summary"]}</p>\n')
-    out.append(f'        <p class="meta">{esc(category_title(a["category"]))} · Last updated {a["updated"]} · For the Yaaddi Android app</p>\n      </div>\n')
+    out.append(f'        <p class="meta">{esc(category_title(a["category"]))} · Last updated {a["updated"]} · For the Yaaddi app</p>\n      </div>\n')
 
     if a.get("steps"):
         out.append("      <h2>Steps</h2>\n      <ol class=\"steps\">\n")
@@ -231,7 +231,7 @@ def article_page(a):
 
 
 QUICK = [
-    ("Is Yaaddi free?", "Yes. Yaaddi and its courses are free on Google Play, with no ads.", "is-yaaddi-free"),
+    ("Is Yaaddi free?", "Yes. Yaaddi and its courses are free on Google Play and the App Store, with no ads.", "is-yaaddi-free"),
     ("Does Yaaddi work offline?", "Yes, once a course is installed. Only the library and updates need the internet.", "use-offline"),
     ("How do I move Yaaddi to a new phone?", "Create a backup on the old phone and restore it on the new one.", "backup-and-restore"),
     ("Which spaced-repetition algorithm is best?", "The default suits most people. You can switch to FSRS, SM-2, ACT-R, HLR or Fibonacci.", "change-spaced-repetition-algorithm"),
@@ -334,7 +334,7 @@ def privacy_page():
       <h3>What happens if you accept</h3>
       <ul>
         <li>The page loads Google's analytics script and sets cookies named <code>_ga</code> and <code>_ga_</code> followed by an ID.</li>
-        <li>Google Analytics 4 records which pages you view, how you arrived (for example from a search engine), your approximate location such as country and city, your browser and device type, and clicks on our links to Google Play, courses.yaaddi.com and support email. Google Analytics 4 does not store IP addresses.</li>
+        <li>Google Analytics 4 records which pages you view, how you arrived (for example from a search engine), your approximate location such as country and city, your browser and device type, and clicks on our links to Google Play and the App Store, courses.yaaddi.com and support email. Google Analytics 4 does not store IP addresses.</li>
         <li>Advertising features, Google signals and ad personalization are turned off. We do not use the data for advertising and we do not sell it.</li>
         <li>Analytics data is kept for no longer than 14 months.</li>
       </ul>
@@ -374,15 +374,16 @@ def llms_txt():
     lines = [
         "# Yaaddi",
         "",
-        "> Yaaddi is a free spaced-repetition learning app for Android with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.",
+        "> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.",
         "",
         "Get the app: " + PLAY,
+        "Get the app on iPhone: " + APP_STORE,
         "",
         "## Help center",
         "",
     ]
     lines += [f"- [{a['title']}]({SITE}/help/{a['slug']}/): {plain(a['summary'])}" for a in ARTICLES]
-    lines += ["", "## Other", "", f"- [Courses](https://courses.yaaddi.com/): every free course with its list of decks", f"- [Privacy]({SITE}/privacy/)", ""]
+    lines += ["", "## Other", "", "- [Courses](https://courses.yaaddi.com/): every free course with its list of decks", f"- [Privacy]({SITE}/privacy/)", ""]
     return "\n".join(lines)
 
 

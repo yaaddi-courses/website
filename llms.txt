@@ -1,12 +1,13 @@
 # Yaaddi
 
-> Yaaddi is a free spaced-repetition learning app for Android with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.
+> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.
 
 Get the app: https://play.google.com/store/apps/details?id=com.yaaddi.app
+Get the app on iPhone: https://apps.apple.com/app/id6839473485
 
 ## Help center
 
-- [Is Yaaddi free?](https://yaaddi.com/help/is-yaaddi-free/): Yes. Yaaddi is free on Google Play, has no ads and needs no account. The courses in the Course Library are free too.
+- [Is Yaaddi free?](https://yaaddi.com/help/is-yaaddi-free/): Yes. Yaaddi is free on Google Play and the App Store, has no ads and needs no account. The courses in the Course Library are free too.
 - [How to install a course in Yaaddi](https://yaaddi.com/help/install-a-course/): Open the Course Library from the Learn tab, find a course and tap Install. The course downloads to your phone and appears on the Learn tab, ready to study offline.
 - [How to import a course file into Yaaddi](https://yaaddi.com/help/import-a-course/): On the Learn tab, tap the three-dot menu, choose Import a course and pick a course file. Yaaddi accepts a course .json file or a course .zip file.
 - [How to create your own course in Yaaddi](https://yaaddi.com/help/create-a-course/): Tap the three-dot menu on the Learn tab, choose Create a course, give it a title and save it. Then add decks and manage their cards.
