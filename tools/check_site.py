@@ -5,6 +5,7 @@ Exits with 1 when any check fails. Warnings do not fail the run.
 """
 import json
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -23,11 +24,18 @@ class Page(HTMLParser):
         self.title = ""
         self._in_title = False
         self.meta, self.links, self.refs, self.h1, self.jsonld = {}, [], [], 0, []
+        self.imgs = []
         self.imgs_without_alt = []
         self.short_alts = []
         self.headings = []
         self._ld = False
         self.ids = set()
+        self.faq_pairs = []
+        self._in_summary = False
+        self._in_details_p = False
+        self._details_depth = 0
+        self._cur_q = ""
+        self._cur_a = ""
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -47,10 +55,20 @@ class Page(HTMLParser):
             self.refs.append(a["href"])
         elif tag in ("img", "script") and a.get("src"):
             self.refs.append(a["src"])
-            if tag == "img" and "alt" not in a:
-                self.imgs_without_alt.append(a["src"])
-            elif tag == "img" and a["alt"] and len(a["alt"]) < 25:
-                self.short_alts.append(a["src"])
+            if tag == "img":
+                self.imgs.append(a)
+                if "alt" not in a:
+                    self.imgs_without_alt.append(a["src"])
+                elif a["alt"] and len(a["alt"]) < 25:
+                    self.short_alts.append(a["src"])
+        elif tag == "details":
+            self._details_depth += 1
+            self._cur_q = ""
+            self._cur_a = ""
+        elif tag == "summary" and self._details_depth:
+            self._in_summary = True
+        elif tag == "p" and self._details_depth:
+            self._in_details_p = True
         elif tag == "h1":
             self.h1 += 1
         if tag in ("h1", "h2", "h3", "h4"):
@@ -62,14 +80,28 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
-        if tag == "script":
+        elif tag == "script":
             self._ld = False
+        elif tag == "summary":
+            self._in_summary = False
+        elif tag == "p":
+            self._in_details_p = False
+        elif tag == "details" and self._details_depth:
+            self._details_depth -= 1
+            q = re.sub(r"\s+", " ", self._cur_q).strip()
+            a = re.sub(r"\s+", " ", self._cur_a).strip()
+            if q or a:
+                self.faq_pairs.append((q, a))
 
     def handle_data(self, data):
         if self._in_title:
             self.title += data
         if self._ld:
             self.jsonld[-1] += data
+        if self._in_summary:
+            self._cur_q += data
+        if self._in_details_p:
+            self._cur_a += data
 
 
 def fail(msg):
@@ -78,6 +110,75 @@ def fail(msg):
 
 def warn(msg):
     warnings.append(msg)
+
+
+def image_dims(path):
+    """Return (width, height) for a PNG or WebP file, or None if unrecognized."""
+    data = path.read_bytes()
+    if path.suffix.lower() == ".png" and len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if path.suffix.lower() == ".webp" and len(data) >= 30 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8 ":
+            w, h = struct.unpack("<HH", data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b"VP8L":
+            bits = struct.unpack("<I", data[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b"VP8X":
+            w = int.from_bytes(data[24:27], "little") + 1
+            h = int.from_bytes(data[27:30], "little") + 1
+            return w, h
+    return None
+
+
+def image_issues(path, page):
+    """Check every img tag has integer width/height and matching local PNG/WebP aspect ratio."""
+    rel = path.relative_to(ROOT).as_posix()
+    found = []
+    for im in page.imgs:
+        src = im.get("src", "")
+        w_raw, h_raw = im.get("width", ""), im.get("height", "")
+        if not w_raw.isdigit() or not h_raw.isdigit() or int(w_raw) <= 0 or int(h_raw) <= 0:
+            found.append(f"{rel}: image {src} is missing valid width/height")
+            continue
+        if urlparse(src).scheme in ("http", "https", "data"):
+            continue
+        target = target_for(path, src)
+        if not target.exists():
+            continue
+        actual = image_dims(target)
+        if actual:
+            aw, ah = actual
+            if abs((int(w_raw) / int(h_raw)) - (aw / ah)) > 0.02:
+                found.append(f"{rel}: image {src} aspect ratio {w_raw}x{h_raw} mismatches file {aw}x{ah}")
+    return found
+
+
+def description_truncated(desc):
+    return desc.endswith("…") or desc.endswith("...")
+
+
+def faq_mismatches(page):
+    """Compare FAQPage JSON-LD Q&As against visible <details> Q&As on the page."""
+    ld_faqs = []
+    for raw in page.jsonld:
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+        for node in nodes:
+            if isinstance(node, dict) and node.get("@type") == "FAQPage":
+                for ent in node.get("mainEntity", []):
+                    q = re.sub(r"\s+", " ", ent.get("name", "")).strip()
+                    a = re.sub(r"\s+", " ", ent.get("acceptedAnswer", {}).get("text", "")).strip()
+                    ld_faqs.append((q, a))
+    if not ld_faqs:
+        return []
+    if ld_faqs != page.faq_pairs:
+        return [f"FAQPage JSON-LD ({len(ld_faqs)} items) does not match visible <details> FAQ ({len(page.faq_pairs)} items)"]
+    return []
 
 
 def target_for(page_path, ref):
@@ -126,6 +227,7 @@ def main():
             fail(f"{rel}: expected one h1, found {page.h1}")
         if page.imgs_without_alt:
             fail(f"{rel}: images without alt: {page.imgs_without_alt}")
+        errors.extend(image_issues(path, page))
         if page.short_alts:
             warn(f"{rel}: very short alt text (describe the picture) on {page.short_alts}")
         for before, after in zip(page.headings, page.headings[1:]):
@@ -137,15 +239,19 @@ def main():
                 json.loads(raw)
             except ValueError as e:
                 fail(f"{rel}: invalid JSON-LD ({e})")
+        for msg in faq_mismatches(page):
+            fail(f"{rel}: {msg}")
         if not indexable:
             continue
         title, desc = page.title.strip(), page.meta.get("description", "")
         if not title:
             fail(f"{rel}: missing title")
-        elif len(title) > 70:
-            warn(f"{rel}: title is {len(title)} characters (aim for 70 or fewer)")
+        elif len(title) > 60:
+            warn(f"{rel}: title is {len(title)} characters (aim for 60 or fewer)")
         if not 50 <= len(desc) <= 165:
             warn(f"{rel}: description is {len(desc)} characters (aim for 50-165)")
+        if description_truncated(desc):
+            fail(f"{rel}: description appears truncated: {desc!r}")
         if title in titles:
             fail(f"{rel}: duplicate title with {titles[title]}")
         if desc in descs:
@@ -155,8 +261,10 @@ def main():
         expected = SITE + "/" + ("" if rel == "index.html" else rel.removesuffix("index.html"))
         if canon != expected:
             fail(f"{rel}: canonical {canon!r} should be {expected!r}")
+        if page.meta.get("og:url") != canon:
+            fail(f"{rel}: og:url {page.meta.get('og:url')!r} should equal canonical {canon!r}")
         canonicals[canon] = rel
-        for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
+        for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
             if key not in page.meta:
                 fail(f"{rel}: missing {key}")
 
@@ -174,7 +282,7 @@ def main():
 
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     for url in canonicals:
-        if "/help/" in url and url != SITE + "/help/" and url not in llms:
+        if url not in (SITE + "/", SITE + "/help/") and url not in llms:
             fail(f"llms.txt does not list {url}")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")

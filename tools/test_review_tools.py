@@ -40,6 +40,11 @@ class LinkTests(unittest.TestCase):
     def test_title_extraction(self):
         self.assertEqual(links.title_of(b"<html><title> Hello \n World </title>"), "Hello World")
 
+    def test_icon_only_link_uses_aria_label(self):
+        parser = links.Links()
+        parser.feed('<a href="https://apps.apple.com/app/id6839473485" aria-label="Download Yaaddi on the App Store"><img src="a.png" alt=""></a>')
+        self.assertEqual(parser.found, [("https://apps.apple.com/app/id6839473485", "Download Yaaddi on the App Store")])
+
 
 class ClaimTests(unittest.TestCase):
     def kinds(self, markup):
@@ -76,6 +81,14 @@ class AnchorTests(unittest.TestCase):
         self.assertEqual(site.broken_refs(path, page, {path: page}),
                          ["index.html: link #nowhere points to a missing anchor"])
 
+    def test_missing_img_dimensions_and_truncated_description_are_reported(self):
+        page = site.Page()
+        page.feed('<img src="assets/img/logo-96.webp" alt="Yaaddi logo">')
+        self.assertTrue(site.image_issues(site.ROOT / "index.html", page))
+        self.assertTrue(site.description_truncated("Too long description…"))
+        self.assertTrue(site.description_truncated("Too long description..."))
+        self.assertFalse(site.description_truncated("Complete sentence."))
+
 
 # A tiny fake browser: enough of the DOM for assets/analytics.js.
 BROWSER = r'''
@@ -91,17 +104,29 @@ function node(tag) {
     addEventListener(e, f) { n.handlers[e] = f; }};
   return n;
 }
-const head = node('head'), body = node('body'), settings = node('button');
+const head = node('head'), body = node('body'), settings = node('button'), status = node('strong');
+const docListeners = {};
 const doc = {readyState: 'complete', head, body, cookie: '', currentScript: null,
-  createElement: node, createTextNode: node, addEventListener() {},
-  querySelectorAll: q => q === '[data-consent-settings]' ? [settings] : []};
+  createElement: node, createTextNode: node, addEventListener: (e, f) => { docListeners[e] = f; },
+  querySelectorAll: q => q === '[data-consent-settings]' ? [settings] : (q === '[data-consent-status]' ? [status] : [])};
 global.document = doc;
-global.window = {localStorage: {getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; }}};
+const storage = opts.throwStorage
+  ? {getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }}
+  : {getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; }};
+global.window = {localStorage: storage};
 global.location = {hostname: 'yaaddi.com'};
 Object.defineProperty(global, 'navigator', {value: {globalPrivacyControl: !!opts.gpc}});
 (0, eval)(fs.readFileSync(process.argv[2], 'utf8'));
 const button = label => body.children[0].children[1].children.find(b => b.textContent === label);
-const out = {loaded: head.children.length, settingsShown: !settings.hidden};
+const out = {loaded: head.children.length, settingsShown: !settings.hidden, status: status.textContent};
+if (opts.acceptThenClickTextNode) {
+  button('Accept').handlers.click();
+  out.statusAfterAccept = status.textContent;
+  const link = {getAttribute: k => k === 'href' ? 'https://apps.apple.com/app/id6839473485' : 'hero'};
+  const textNode = {nodeType: 3, parentElement: {nodeType: 1, closest: () => link}};
+  docListeners.click({target: textNode});
+  out.events = window.dataLayer.map(a => Array.from(a)).filter(a => a[0] === 'event');
+}
 if (opts.reopen) {
   settings.handlers.click({preventDefault() {}});
   out.focused = focused;
@@ -138,6 +163,11 @@ class AnalyticsTests(unittest.TestCase):
         got = self.run_script(stored="granted", reopen=True)
         self.assertEqual(got["focused"], "Decline")
         self.assertEqual((got["afterDecline"], got["afterAccept"]), ([True], [False]))
+
+    def test_private_mode_accept_and_text_node_click_tracking(self):
+        got = self.run_script(throwStorage=True, acceptThenClickTextNode=True)
+        self.assertEqual(got["statusAfterAccept"], "accepted")
+        self.assertEqual(got["events"], [["event", "app_store_click", {"link_location": "hero"}]])
 
 
 @unittest.skipUnless(shutil.which("node"), "needs node")

@@ -9,11 +9,15 @@ import json
 import re
 from pathlib import Path
 
+from gallery_content import TOPICS
 from help_content import APP_STORE, ARTICLES, BY_SLUG, CATEGORIES, PLAY
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://yaaddi.com"
-SITE_UPDATED = "2026-12-03"  # bump when the hub, privacy page or home page content changes
+HOME_UPDATED = "2026-12-24"
+HUB_UPDATED = "2026-12-24"
+PRIVACY_UPDATED = "2026-12-24"
+QUIZ_UPDATED = "2026-12-24"
 
 # One policy for every page. Google domains are allowed so analytics can run once a Measurement ID is
 # set in assets/analytics.js; while it is empty nothing contacts them.
@@ -25,7 +29,12 @@ CSP = (
     "style-src 'self'; base-uri 'none'; form-action 'none'"
 )
 
-AUTHOR = {"@id": f"{SITE}/#author"}
+AUTHOR = {
+    "@type": "Person",
+    "@id": f"{SITE}/#author",
+    "name": "Mohammad Reza Mahdiani",
+    "url": "https://www.linkedin.com/in/mohammad-reza-mahdiani/",
+}
 OG_IMAGE = f"{SITE}/assets/img/og-image.png"
 
 
@@ -115,6 +124,7 @@ def foot(up):
       <p>&copy; 2026 Yaaddi. Built by <a href="https://www.linkedin.com/in/mohammad-reza-mahdiani/" rel="noopener me">Mohammad Reza Mahdiani</a>.</p>
       <nav aria-label="Footer">
         <a href="{up}help/">Help</a>
+        <a href="{up}gallery/">Gallery</a>
         <a href="https://courses.yaaddi.com/" data-where="footer" rel="noopener">Courses</a>
         <a href="{up}privacy/">Privacy</a>
         <a href="https://courses.yaaddi.com/terms/" rel="noopener">Terms</a>
@@ -122,6 +132,7 @@ def foot(up):
       </nav>
       <div class="social" aria-label="Yaaddi on other networks" role="group">
         <a href="https://play.google.com/store/apps/details?id=com.yaaddi.app" data-where="footer" rel="noopener me" aria-label="Get Yaaddi on Google Play"><img src="{up}assets/img/social/googleplay.png" alt="" width="32" height="32" loading="lazy"></a>
+        <a href="https://apps.apple.com/app/id6839473485" data-where="footer" rel="noopener me" aria-label="Download Yaaddi on the App Store"><img src="{up}assets/img/social/appstore.png" alt="" width="32" height="32" loading="lazy"></a>
         <a href="https://www.youtube.com/@Yaaddiapp" data-where="footer" rel="noopener me" aria-label="Yaaddi on YouTube"><img src="{up}assets/img/social/youtube.png" alt="" width="32" height="32" loading="lazy"></a>
         <a href="https://www.tiktok.com/@realyaaddi" data-where="footer" rel="noopener me" aria-label="Yaaddi on TikTok"><img src="{up}assets/img/social/tiktok.png" alt="" width="32" height="32" loading="lazy"></a>
         <a href="https://www.instagram.com/yaaddiapp/" data-where="footer" rel="noopener me" aria-label="Yaaddi on Instagram"><img src="{up}assets/img/social/instagram.png" alt="" width="32" height="32" loading="lazy"></a>
@@ -164,8 +175,9 @@ def category_title(key):
 def article_page(a):
     up = "../../"
     path = f"/help/{a['slug']}/"
-    page_title = f"{a['title']} | Yaaddi Help"
-    description = trim(plain(a["summary"]))
+    base_title = a.get("meta_title", a["title"])
+    page_title = f"{base_title} | Help" if "Yaaddi" in base_title else f"{base_title} | Yaaddi Help"
+    description = a.get("description") or trim(plain(a["summary"]))
     trail = [("Yaaddi", "/"), ("Help", "/help/"), (a["title"], path)]
     schema = {
         "@context": "https://schema.org",
@@ -231,7 +243,7 @@ def article_page(a):
 
 
 QUICK = [
-    ("Is Yaaddi free?", "Yes. Yaaddi and its courses are free on Google Play and the App Store, with no ads.", "is-yaaddi-free"),
+    ("Is Yaaddi free?", "Yes. Yaaddi and its courses are free on Google Play and the App Store.", "is-yaaddi-free"),
     ("Does Yaaddi work offline?", "Yes, once a course is installed. Only the library and updates need the internet.", "use-offline"),
     ("How do I move Yaaddi to a new phone?", "Create a backup on the old phone and restore it on the new one.", "backup-and-restore"),
     ("Which spaced-repetition algorithm is best?", "The default suits most people. You can switch to FSRS, SM-2, ACT-R, HLR or Fibonacci.", "change-spaced-repetition-algorithm"),
@@ -295,7 +307,7 @@ def privacy_page():
     up = "../"
     path = "/privacy/"
     title = "Privacy and analytics | Yaaddi"
-    description = "How yaaddi.com uses optional Google Analytics, what it collects, and how to change your choice. The Yaaddi app itself has no analytics."
+    description = "How yaaddi.com uses optional Google Analytics, what it collects, and how to change your choice."
     trail = [("Yaaddi", "/"), ("Privacy", path)]
     schema = {
         "@context": "https://schema.org",
@@ -307,7 +319,7 @@ def privacy_page():
                 "description": description,
                 "url": f"{SITE}{path}",
                 "inLanguage": "en",
-                "dateModified": SITE_UPDATED,
+                "dateModified": PRIVACY_UPDATED,
                 "isPartOf": {"@id": f"{SITE}/#website"},
             },
             breadcrumb_schema(trail),
@@ -319,12 +331,12 @@ def privacy_page():
       <div class="help-head">
         {crumbs_html(trail, up)}
         <h1>Privacy and analytics</h1>
-        <p class="summary"><strong>In short</strong>The Yaaddi app keeps your courses and progress on your phone and has no analytics or ads. This website, yaaddi.com, can use Google Analytics, but only if you click Accept.</p>
-        <p class="meta">Last updated {SITE_UPDATED}</p>
+        <p class="summary"><strong>In short</strong>The Yaaddi app keeps your courses and progress on your phone. This website, yaaddi.com, can use Google Analytics, but only if you click Accept.</p>
+        <p class="meta">Last updated {PRIVACY_UPDATED}</p>
       </div>
 
       <h2>The Yaaddi app</h2>
-      <p>Your courses, progress, streaks and settings stay on your phone, and the app contains no analytics or crash-reporting tools. The full text is in the <a href="https://courses.yaaddi.com/privacy/" rel="noopener">app privacy policy</a>. For a plain-language version, see <a href="../help/privacy-and-your-data/">Where does Yaaddi store my data?</a></p>
+      <p>Your courses, progress, streaks and settings stay on your phone. The full text is in the <a href="https://courses.yaaddi.com/privacy/" rel="noopener">app privacy policy</a>. For a plain-language version, see <a href="../help/privacy-and-your-data/">Where does Yaaddi store my data?</a></p>
 
       <h2>This website</h2>
       <h3>Your choice</h3>
@@ -349,11 +361,85 @@ def privacy_page():
       <p>This site is hosted by GitHub Pages. As with any web host, GitHub may process your IP address and request details to serve the pages, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
 
       <h2>Contact</h2>
-      <p>Questions about privacy: <a href="mailto:support@yaaddi.com">support@yaaddi.com</a>.</p>
+      <p>Yaaddi is operated by Mohammad Reza Mahdiani. Questions about privacy: <a href="mailto:support@yaaddi.com" data-where="privacy">support@yaaddi.com</a>.</p>
     </article>
   </main>
 """
     return head(title=title, description=description, path=path, up=up, schema=schema) + body + foot(up)
+
+
+def gallery_img(slug):
+    return f"assets/img/gallery/yaaddi-{slug}.webp"
+
+
+def gallery_cta():
+    return f"""<p class="cta">
+            <a class="btn" href="{PLAY}" data-where="gallery" rel="noopener">Get it on Google Play</a>
+            <a class="btn" href="{APP_STORE}" data-where="gallery" rel="noopener">Download on the App Store</a>
+          </p>"""
+
+
+def gallery_page(title, description, path, up, trail, h1, lead, body, images):
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "@id": f"{SITE}{path}#page", "name": h1, "description": description,
+             "url": f"{SITE}{path}", "inLanguage": "en", "dateModified": QUIZ_UPDATED,
+             "isPartOf": {"@id": f"{SITE}/#website"}, **({"image": images} if images else {})},
+            breadcrumb_schema(trail),
+        ],
+    }
+    main = f"""
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <div class="help-head">
+          {crumbs_html(trail, up)}
+          <h1>{esc(h1)}</h1>
+          <p class="section-lead">{esc(lead)}</p>
+          {gallery_cta()}
+        </div>
+{body}
+      </div>
+    </section>
+  </main>
+"""
+    return head(title=title, description=description, path=path, up=up, schema=schema) + main + foot(up)
+
+
+def gallery_hub():
+    cards = []
+    for t in TOPICS:
+        slug, _, _, _, alt = t["shots"][0]
+        cards.append(f"""          <figure>
+            <a href="{t['slug']}/"><img src="../{gallery_img(slug)}" width="540" height="1110" loading="lazy" decoding="async" alt="{esc(alt)}"></a>
+            <figcaption><a href="{t['slug']}/"><strong>{esc(t['name'])} flashcards</strong></a><br>{esc(t['intro'])}</figcaption>
+          </figure>""")
+    body = '        <div class="shots">\n' + "\n".join(cards) + "\n        </div>"
+    return gallery_page("Flashcard and quiz screenshots by topic | Yaaddi",
+                        "Screenshots of Yaaddi flashcards by topic: general knowledge, geography, driving, English, coding, Excel, survival and work skills.",
+                        "/gallery/", "../", [("Yaaddi", "/"), ("Gallery", "/gallery/")], "Yaaddi flashcards by topic",
+                        "Real screens from the app. Pick a topic to see its questions, then install Yaaddi and take the course.", body, [])
+
+
+def gallery_topic(t):
+    up = "../../"
+    path = f"/gallery/{t['slug']}/"
+    images, figures = [], []
+    for i, (slug, _, name, caption, alt) in enumerate(t["shots"]):
+        images.append({"@type": "ImageObject", "contentUrl": f"{SITE}/{gallery_img(slug)}", "name": name,
+                       "caption": alt, "width": 540, "height": 1110, "encodingFormat": "image/webp"})
+        lazy = ' fetchpriority="high"' if i == 0 else (' loading="lazy"' if i >= 3 else "")
+        figures.append(f"""          <figure>
+            <img src="{up}{gallery_img(slug)}" width="540" height="1110"{lazy} decoding="async" alt="{esc(alt)}">
+            <figcaption><strong>{esc(name)}</strong><br>{esc(caption)}</figcaption>
+          </figure>""")
+    body = ('        <div class="shots">\n' + "\n".join(figures) + "\n        </div>\n"
+            '        <div class="stuck"><p><strong>Learn it, not just look at it</strong> Spaced repetition brings each question back before you forget it.</p>'
+            '<p class="cta"><a class="btn btn-small" href="https://courses.yaaddi.com/" data-where="gallery" rel="noopener">Browse courses</a> '
+            '<a class="btn btn-small btn-ghost" href="../">More topics</a></p></div>')
+    trail = [("Yaaddi", "/"), ("Gallery", "/gallery/"), (t["name"], path)]
+    return gallery_page(t["title"], t["description"], path, up, trail, f"{t['name']} flashcards in Yaaddi", t["intro"], body, images)
 
 
 def write(rel, content):
@@ -363,9 +449,11 @@ def write(rel, content):
 
 
 def sitemap():
-    entries = [("/", SITE_UPDATED), ("/help/", SITE_UPDATED)]
+    entries = [("/", HOME_UPDATED), ("/help/", HUB_UPDATED)]
     entries += [(f"/help/{a['slug']}/", a["updated"]) for a in ARTICLES]
-    entries.append(("/privacy/", SITE_UPDATED))
+    entries.append(("/gallery/", QUIZ_UPDATED))
+    entries += [(f"/gallery/{t['slug']}/", QUIZ_UPDATED) for t in TOPICS]
+    entries.append(("/privacy/", PRIVACY_UPDATED))
     rows = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for p, d in entries)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 
@@ -374,7 +462,7 @@ def llms_txt():
     lines = [
         "# Yaaddi",
         "",
-        "> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.",
+        "> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions. Courses and progress stay on the phone.",
         "",
         "Get the app: " + PLAY,
         "Get the app on iPhone: " + APP_STORE,
@@ -383,7 +471,16 @@ def llms_txt():
         "",
     ]
     lines += [f"- [{a['title']}]({SITE}/help/{a['slug']}/): {plain(a['summary'])}" for a in ARTICLES]
-    lines += ["", "## Other", "", "- [Courses](https://courses.yaaddi.com/): every free course with its list of decks", f"- [Privacy]({SITE}/privacy/)", ""]
+    lines += [
+        "",
+        "## Other",
+        "",
+        f"- [Screenshots by topic]({SITE}/gallery/): real app screens of flashcards and quiz questions, grouped by course topic.",
+        *[f"- [{t['name']} flashcards]({SITE}/gallery/{t['slug']}/): {t['intro']}" for t in TOPICS],
+        "- [Courses](https://courses.yaaddi.com/): every free course with its list of decks",
+        f"- [Privacy]({SITE}/privacy/): How yaaddi.com handles optional consent-based Google Analytics and how the app keeps data on the phone.",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -392,6 +489,8 @@ def outputs():
     files = {f"help/{a['slug']}/index.html": article_page(a) for a in ARTICLES}
     files["help/index.html"] = hub_page()
     files["privacy/index.html"] = privacy_page()
+    files["gallery/index.html"] = gallery_hub()
+    files.update({f"gallery/{t['slug']}/index.html": gallery_topic(t) for t in TOPICS})
     files["sitemap.xml"] = sitemap()
     files["llms.txt"] = llms_txt()
     return files
@@ -412,7 +511,7 @@ def main():
     files = outputs()
     for rel, text in files.items():
         write(rel, text)
-    print(f"built {len(ARTICLES)} articles, the hub, the privacy page, sitemap.xml and llms.txt")
+    print(f"built {len(ARTICLES)} articles, the hub, the privacy page, the gallery, sitemap.xml and llms.txt")
 
 
 if __name__ == "__main__":

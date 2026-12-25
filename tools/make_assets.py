@@ -33,7 +33,7 @@ def font(name, size):
 d.text((510, 170), "Yaaddi", font=font("segoeuib.ttf", 112), fill=NAVY)
 d.text((514, 310), "Free learning app with", font=font("segoeui.ttf", 44), fill=(60, 60, 60))
 d.text((514, 366), "ready-made courses", font=font("segoeui.ttf", 44), fill=(60, 60, 60))
-d.text((514, 470), "No ads. No account. Works offline.", font=font("segoeuisb.ttf", 34) if Path("C:/Windows/Fonts/segoeuisb.ttf").exists() else font("segoeui.ttf", 34), fill=GREEN)
+d.text((514, 470), "Ready-made courses. Works offline.", font=font("segoeuisb.ttf", 34) if Path("C:/Windows/Fonts/segoeuisb.ttf").exists() else font("segoeui.ttf", 34), fill=GREEN)
 card.save(OUT / "og-image.png", optimize=True)
 
 # Screenshots -> webp, 480 wide

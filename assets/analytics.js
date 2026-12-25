@@ -15,6 +15,7 @@
 
   var GA_ID = 'G-GCZRE4EFW1'; // e.g. 'G-ABC123DEF4'
   var STORAGE_KEY = 'yaaddi-analytics-consent';
+  var memoryChoice = null;
 
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID)) return;
 
@@ -23,9 +24,15 @@
   var privacyUrl = (doc.currentScript && doc.currentScript.getAttribute('data-privacy')) || '/privacy/';
 
   function readChoice() {
-    try { return win.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    try {
+      var stored = win.localStorage.getItem(STORAGE_KEY);
+      return stored !== null ? stored : memoryChoice;
+    } catch (e) {
+      return memoryChoice;
+    }
   }
   function saveChoice(value) {
+    memoryChoice = value;
     try { win.localStorage.setItem(STORAGE_KEY, value); } catch (e) { /* private mode: choice lasts for this page only */ }
   }
 
@@ -63,8 +70,13 @@
     win['ga-disable-' + GA_ID] = true; // stops an already loaded gtag.js from sending anything
     gtag('consent', 'update', { analytics_storage: 'denied' });
     // Remove the Google Analytics cookies that were set while the visitor had accepted.
-    var host = location.hostname;
-    var domains = [host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+    var host = location.hostname || '';
+    var domains = [];
+    if (host) {
+      [host, '.' + host, '.' + host.split('.').slice(-2).join('.')].forEach(function (d) {
+        if (domains.indexOf(d) === -1) domains.push(d);
+      });
+    }
     doc.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
@@ -78,8 +90,10 @@
 
   /* Events: only after consent. Names are lowercase snake_case; no personal data is attached. */
   function trackClick(event) {
-    if (privacySignal() || readChoice() !== 'granted' || typeof event.target.closest !== 'function') return;
-    var link = event.target.closest('a[href]');
+    if (privacySignal() || readChoice() !== 'granted' || !event || !event.target) return;
+    var target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+    if (!target || typeof target.closest !== 'function') return;
+    var link = target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');
     var where = link.getAttribute('data-where') || 'page';

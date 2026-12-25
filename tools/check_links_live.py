@@ -27,11 +27,12 @@ BOT_BLOCKED = {999}  # LinkedIn answers bots with 999; open those links by hand
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.found, self._href, self._text = [], None, ""
+        self.found, self._href, self._text, self._aria = [], None, "", ""
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
-            self._href, self._text = dict(attrs).get("href"), ""
+            d = dict(attrs)
+            self._href, self._text, self._aria = d.get("href"), "", d.get("aria-label", "")
 
     def handle_data(self, data):
         if self._href is not None:
@@ -39,7 +40,8 @@ class Links(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "a" and self._href is not None:
-            self.found.append((self._href, re.sub(r"\s+", " ", self._text).strip()))
+            label = re.sub(r"\s+", " ", self._text).strip() or self._aria.strip()
+            self.found.append((self._href, label))
             self._href = None
 
 

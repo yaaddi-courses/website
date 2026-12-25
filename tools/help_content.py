@@ -35,9 +35,9 @@ ARTICLES = [
         "slug": "is-yaaddi-free",
         "category": "get-started",
         "title": "Is Yaaddi free?",
-        "summary": "Yes. Yaaddi is free on Google Play and the App Store, has no ads and needs no account. The courses in the Course Library are free too.",
+        "summary": "Yes. Yaaddi is free on Google Play and the App Store. The courses in the Course Library are free too.",
         "sections": [
-            ("What you get", "<ul><li>The Yaaddi app, free to download from <a href=\"" + PLAY + "\" rel=\"noopener\">Google Play</a> or the <a href=\"" + APP_STORE + "\" rel=\"noopener\">App Store</a></li><li>Every course in the in-app Course Library, which you can also browse on <a href=\"https://courses.yaaddi.com/\" rel=\"noopener\">courses.yaaddi.com</a></li><li>No ads and no account to create</li></ul>"),
+            ("What you get", "<ul><li>The Yaaddi app, free to download from <a href=\"" + PLAY + "\" rel=\"noopener\">Google Play</a> or the <a href=\"" + APP_STORE + "\" rel=\"noopener\">App Store</a></li><li>Every course in the in-app Course Library, which you can also browse on <a href=\"https://courses.yaaddi.com/\" rel=\"noopener\">courses.yaaddi.com</a></li></ul>"),
         ],
         "notes": [
             "Yaaddi runs on Android phones and iPhones.",
@@ -55,6 +55,7 @@ ARTICLES = [
         "category": "get-started",
         "title": "How to install a course in Yaaddi",
         "summary": "Open the Course Library from the Learn tab, find a course and tap Install. The course downloads to your phone and appears on the Learn tab, ready to study offline.",
+        "description": "Open the Course Library from the Learn tab, search or filter courses, and tap Install to download a course to your phone for offline study.",
         "steps": [
             ("Open the <strong>Learn</strong> tab and tap the <strong>Course Library</strong> button (the shop icon at the top right). On a fresh install you can also tap <strong>Install a course from Library</strong>.", "library"),
             ("Scroll the list or type in <strong>Search courses</strong>. Tap a tag, such as <em>python</em> or <em>ai</em>, to filter. <strong>Read more</strong> shows the full description and what is inside.", None),
@@ -71,7 +72,7 @@ ARTICLES = [
             ("Why is the Course Library empty or not loading?", "The library is downloaded when you open it, so it needs a connection. Check your internet, then open it again. The message <em>Could not load the course library</em> means the download failed."),
             ("Do courses cost anything?", "No. Yaaddi and all the courses in the library are free."),
         ],
-        "related": ["import-a-course", "update-a-course", "use-offline"],
+        "related": ["is-yaaddi-free", "import-a-course", "update-a-course", "use-offline"],
         "images": {
             "library": ("library.webp", "Yaaddi's Course Library listing courses such as AI at Work, each with a description, tags and an Install button"),
             "learn-courses": ("learn-courses.webp", "The Learn tab in Yaaddi showing an installed Python Basics course with its progress bar"),
@@ -82,11 +83,12 @@ ARTICLES = [
         "slug": "import-a-course",
         "category": "get-started",
         "title": "How to import a course file into Yaaddi",
-        "summary": "On the Learn tab, tap the three-dot menu, choose Import a course and pick a course file. Yaaddi accepts a course .json file or a course .zip file.",
+        "summary": "On the Learn tab, tap the three-dot menu, choose Import a course and pick a course file. Yaaddi accepts a Yaaddi course file (.yaaddi), a course .json file or a course .zip file.",
+        "description": "On the Learn tab, tap the three-dot menu, choose Import a course, and pick a .yaaddi, .json or .zip file to add a course offline.",
         "steps": [
             ("Open the <strong>Learn</strong> tab and tap the three-dot button at the top right.", "more-actions-menu"),
             ("Choose <strong>Import a course</strong>.", None),
-            ("Pick the <code>.json</code> or <code>.zip</code> file from your phone. The app shows <em>Validating course</em>, then adds the course to the Learn tab.", None),
+            ("Pick the <code>.yaaddi</code>, <code>.json</code> or <code>.zip</code> file from your phone. The app shows <em>Validating course</em>, then adds the course to the Learn tab.", None),
         ],
         "notes": [
             "A course that is not valid fails with a message that names the card and the reason, so a mistake in a hand-made file is easy to find.",
@@ -95,14 +97,14 @@ ARTICLES = [
             "Courses are built from plain CSV files. The public <a href=\"https://github.com/yaaddi-courses\" rel=\"noopener\">yaaddi-courses</a> organization on GitHub holds the course template and authoring guide.",
         ],
         "faq": [
-            ("Which file types can I import?", "A course <code>.json</code> file or a course <code>.zip</code> file. Both work from the same <strong>Import a course</strong> option."),
+            ("Which file types can I import?", "A Yaaddi course file (<code>.yaaddi</code>), a course <code>.json</code> file or a course <code>.zip</code> file. Both the Learn menu and opening the file on your phone work."),
             ("Does importing a course upload it anywhere?", "No. The file is read on your phone and stored in the app's local database."),
         ],
-        "related": ["create-a-course", "install-a-course", "update-a-course", "export-a-course"],
+        "related": ["create-a-course", "install-a-course", "organize-courses", "export-a-course"],
         "images": {
             "more-actions-menu": ("more-actions-menu.webp", "The three-dot menu on Yaaddi's Learn tab with Create a course, Import a course, New group, Sort courses, Create backup and Restore backup"),
         },
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "create-a-course",
@@ -164,6 +166,7 @@ ARTICLES = [
         "category": "study",
         "title": "How to skip what you already know in a Yaaddi course",
         "summary": "Open the course map and tap the lightning button, labeled \"What do you know?\". Answer a few questions for about five minutes and Yaaddi marks the decks you know so you only study what is new.",
+        "description": "Open a course map and tap the lightning button for a quick check. Yaaddi marks decks you already know so you study only what is new.",
         "steps": [
             ("Open a course from the <strong>Learn</strong> tab to see its map.", "course-map"),
             ("Tap the lightning-bolt button in the course banner (its label is <em>What do you know? Skip what you already know</em>), then tap <strong>Start</strong>.", "placement"),
@@ -193,8 +196,9 @@ ARTICLES = [
         "category": "study",
         "title": "Question types in Yaaddi",
         "summary": "Yaaddi has 20 question types. You answer by choosing, ordering, matching, sorting, typing or filling in a blank, instead of flipping a card and grading yourself.",
+        "description": "Explore Yaaddi's 20 question types, from multiple choice and ordering to matching, sorting, typing, code fill-in and listening cards.",
         "sections": [
-            ("The 20 types", "<ul class=\"cols\"><li>Multiple choice</li><li>True or false</li><li>Put in order</li><li>Type the answer</li><li>Type a short answer</li><li>Type the number</li><li>Fill in the blank (tap)</li><li>Select all that apply</li><li>Match the pairs</li><li>Pick the icon</li><li>Fill in the code or command</li><li>Predict the output</li><li>Label the diagram</li><li>Sort into groups</li><li>Spot the error</li><li>Listening</li><li>Reading passage</li><li>Cloze passage</li><li>Media card</li><li>Preview</li></ul>"),
+            ("The 20 types", "<ul class=\"cols\"><li>Multiple choice</li><li>True or false</li><li>Put in order</li><li>Type the answer</li><li>Type a short answer</li><li>Type the number</li><li>Fill in the blank (tap)</li><li>Select all that apply</li><li>Match the pairs</li><li>Pick the image</li><li>Fill in the code/command</li><li>Predict the output</li><li>Label the diagram</li><li>Sort into groups</li><li>Spot the error</li><li>Listening</li><li>Reading passage</li><li>Cloze passage</li><li>Media card</li><li>Preview</li></ul>"),
             ("How answering works", "<p>You answer, then tap <strong>Check</strong> where the card has one. The result appears at once, with an encouraging message and, when the course author wrote one, <strong>See explanation</strong>. Tap <strong>Continue</strong> for the next card.</p>"),
             ("Where practice comes from", "<p>Because every question has a right answer, Yaaddi grades it for you. It records only whether you were correct, and the spaced-repetition schedule uses that. A wrong answer is followed by related practice cards. See <a href=\"../practice-cards/\">What practice cards are</a>.</p>"),
         ],
@@ -202,20 +206,23 @@ ARTICLES = [
             "Preview cards introduce an idea before you are asked about it.",
             "Listening cards play audio. If you cannot listen right now, open <strong>Course settings</strong> in a language course and use <strong>Skip listening cards</strong> to skip them for 3 hours, today or this session.",
             "Cards that need typing are kept to a minimum on purpose, so you can study on a phone without a keyboard getting in the way.",
+            "See example picture questions with answers on the <a href=\"../../gallery/general-knowledge-flashcards/\">picture flashcards page</a>.",
         ],
         "faq": [
             ("What if a question or its answer looks wrong?", "Report it from the card. See <a href=\"../report-a-problem/\">How to report a mistake in a card</a>."),
             ("Can I skip one card?", "Yes. In a lesson, open the three-dot menu and choose <strong>Skip this card for now</strong>."),
         ],
-        "related": ["practice-cards", "report-a-problem", "change-spaced-repetition-algorithm"],
+        "related": ["practice-cards", "skip-what-you-know", "report-a-problem", "change-spaced-repetition-algorithm"],
         "images": {},
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "practice-cards",
         "category": "study",
         "title": "What practice cards are and how to change them in Yaaddi",
+        "meta_title": "Practice cards in Yaaddi: how they work",
         "summary": "Practice cards are extra questions linked to a main card. Yaaddi shows them when you learn a card for the first time and right after a wrong answer. You can tune both in Settings → Advanced learning options.",
+        "description": "Practice cards are extra questions linked to a main card. Learn when they appear and how to tune them in Settings → Advanced learning options.",
         "steps": [
             ("Open the <strong>Settings</strong> tab and tap <strong>Advanced learning options</strong>.", "settings-advanced"),
             ("Under <strong>Practice cards for new material</strong>, choose <strong>All</strong>, <strong>Adaptive</strong> or <strong>None</strong>. This only affects the first time you learn a card.", None),
@@ -231,7 +238,7 @@ ARTICLES = [
         "faq": [
             ("What does \"Custom\" do?", "<strong>Custom</strong> lets you set the exact number of practice cards to show up front, instead of all or adaptive."),
         ],
-        "related": ["question-types", "change-spaced-repetition-algorithm"],
+        "related": ["question-types", "change-spaced-repetition-algorithm", "dark-mode-text-size-and-sound"],
         "images": {
             "settings-advanced": ("settings-advanced.webp", "Yaaddi's Settings with Advanced learning options expanded to show the Spaced repetition algorithm choices"),
         },
@@ -241,7 +248,9 @@ ARTICLES = [
         "slug": "change-spaced-repetition-algorithm",
         "category": "study",
         "title": "How to change the spaced-repetition algorithm in Yaaddi",
+        "meta_title": "Change the spaced-repetition algorithm in Yaaddi",
         "summary": "Go to Settings, open Advanced learning options and pick SM-2, Fibonacci, FSRS, ACT-R or HLR under Spaced repetition. Your progress is kept; cards become due again so they can pick up the new schedule.",
+        "description": "Switch Yaaddi's spaced-repetition algorithm between SM-2, Fibonacci, FSRS, ACT-R and HLR in Settings. Your learning progress is kept.",
         "steps": [
             ("Open the <strong>Settings</strong> tab and tap <strong>Advanced learning options</strong>.", "settings-advanced"),
             ("Under <strong>Spaced repetition</strong>, tap the algorithm you want: <strong>SM-2 (Classic)</strong>, <strong>Fibonacci</strong>, <strong>FSRS v5</strong>, <strong>ACT-R</strong> or <strong>HLR</strong>.", None),
@@ -261,7 +270,7 @@ ARTICLES = [
             ("What is spaced repetition?", "A study method that shows you a fact again just before you would forget it. Correct answers push the next review further away; wrong answers bring it closer."),
             ("Does Yaaddi have \"Again, Hard, Good, Easy\" buttons like Anki?", "No. Yaaddi questions have one right answer, so the app grades them for you as correct or incorrect."),
         ],
-        "related": ["practice-cards", "question-types", "streaks-freezes-coins"],
+        "related": ["practice-cards", "question-types", "streaks-freezes-coins", "see-your-progress"],
         "images": {
             "settings-advanced": ("settings-advanced.webp", "Yaaddi's Settings with Advanced learning options open and the SM-2, Fibonacci and FSRS options under Spaced repetition"),
         },
@@ -272,6 +281,7 @@ ARTICLES = [
         "category": "study",
         "title": "How to take a practice exam in Yaaddi",
         "summary": "Open a course and tap Test yourself. Choose what to be tested on, the number of questions and an optional timer. You see your score, a per-deck breakdown and every correct answer only after you submit.",
+        "description": "Open a course and tap Test yourself to take a timed or untimed practice exam. See your score, deck breakdown and answers after submitting.",
         "steps": [
             ("Open a course from the <strong>Learn</strong> tab and tap <strong>Test yourself</strong>.", "course-map"),
             ("Pick the exam. A course can offer an <strong>Official exam format</strong> (a fixed number of questions, time limit and pass mark), numbered exams, or a <strong>Random mix</strong>.", None),
@@ -285,25 +295,26 @@ ARTICLES = [
         "notes": [
             "During an exam there is no feedback: no colors, sounds or explanations, so it feels like the real thing. You can change answers until you submit.",
             "The exam is saved as you go, and the clock does not stop if you close the app. Reopen Test yourself to <strong>Resume exam</strong> or <strong>Discard it</strong>.",
-            "Exams use multiple-choice and true-or-false questions, and they never change your spaced-repetition schedule.",
+            "Exams use multiple-choice, picture-choice and true-or-false questions, and they never change your spaced-repetition schedule.",
             "Each correct answer earns one Coin when the results are shown. Nothing is taken away for a wrong or blank answer.",
             "Passing the whole course at full length earns a certificate you can share. It says it is a practice exam inside Yaaddi and <strong>is not an official certificate</strong>, which matters for courses such as driving or citizenship tests.",
         ],
         "faq": [
-            ("Why is Test yourself missing or unavailable?", "A course needs multiple-choice or true-or-false questions to build an exam. Otherwise the app says <em>This course has no multiple-choice or true/false questions to build an exam from</em>."),
+            ("Why is Test yourself missing or unavailable?", "A course needs multiple-choice, picture-choice or true-or-false questions to build an exam. Otherwise the app says <em>This course has no multiple-choice, picture-choice or true/false questions to build an exam from</em>."),
             ("Can I report a bad question?", "Yes. Every question has <strong>Report a problem with this question</strong>, during the exam and in the results review."),
         ],
-        "related": ["skip-what-you-know", "report-a-problem", "streaks-freezes-coins"],
+        "related": ["skip-what-you-know", "see-your-progress", "report-a-problem", "streaks-freezes-coins"],
         "images": {
             "course-map": ("course-map.webp", "A Yaaddi course map with the Test yourself button under the course banner"),
         },
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "report-a-problem",
         "category": "study",
         "title": "How to report a mistake in a Yaaddi card",
         "summary": "While studying, tap the three-dot menu and choose Report a problem. Pick a reason, add a note, and Yaaddi opens your email app with the report ready to send. Nothing is sent until you press send.",
+        "description": "Tap the three-dot menu while studying and choose Report a problem. Pick a reason, add a note, and review the draft email before sending.",
         "steps": [
             ("In a lesson, tap the three-dot button at the top right.", None),
             ("Choose <strong>Report a problem</strong>.", None),
@@ -354,6 +365,7 @@ ARTICLES = [
         "category": "progress",
         "title": "Where to see your progress and stats in Yaaddi",
         "summary": "Open the Stats tab. It shows cards answered, accuracy, total Coins, days studied, your streaks and freezes, and charts of your progress over time. Each course has its own stats too.",
+        "description": "Open the Stats tab in Yaaddi to see cards answered, accuracy, total Coins, days studied, streaks, freezes and per-course progress charts.",
         "steps": [
             ("Open the <strong>Stats</strong> tab at the bottom of the app.", "stats"),
             ("Switch between <strong>All time</strong> and <strong>This week</strong> at the top of the summary.", None),
@@ -369,7 +381,7 @@ ARTICLES = [
         "faq": [
             ("Why are my stats empty?", "They fill in after you answer your first cards. Install a course from the library and study a deck."),
         ],
-        "related": ["streaks-freezes-coins", "take-an-exam", "backup-and-restore"],
+        "related": ["streaks-freezes-coins", "take-an-exam", "dark-mode-text-size-and-sound", "backup-and-restore"],
         "images": {
             "stats": ("stats.webp", "Yaaddi's Stats tab with a Share progress button, an All time and This week switch, and cards answered, accuracy, total Coins and days studied"),
         },
@@ -380,7 +392,9 @@ ARTICLES = [
         "slug": "dark-mode-text-size-and-sound",
         "category": "settings",
         "title": "How to change dark mode, text size and sounds in Yaaddi",
+        "meta_title": "Dark mode, text size and sound in Yaaddi",
         "summary": "Open the Settings tab. Under Look and sound, choose System, Light or Dark for Appearance, use the minus and plus buttons for Text size, and switch Sound effects and Animations on or off.",
+        "description": "Customize Yaaddi in Settings: switch between System, Light and Dark mode, adjust text size, and toggle sound effects or animations.",
         "steps": [
             ("Open the <strong>Settings</strong> tab.", "settings"),
             ("Under <strong>Appearance</strong>, choose <strong>System</strong> to follow your phone, or <strong>Light</strong> or <strong>Dark</strong>.", None),
@@ -432,6 +446,7 @@ ARTICLES = [
         "category": "your-data",
         "title": "How to back up Yaaddi and move it to a new phone",
         "summary": "On the Learn tab, tap the three-dot menu and choose Create backup. Save the file somewhere safe. On the new phone, open the same menu, choose Restore backup and pick the file.",
+        "description": "Back up Yaaddi from the Learn tab's three-dot menu and restore the file on a new phone to move your courses, progress, streaks and Coins.",
         "steps": [
             ("On the <strong>Learn</strong> tab, tap the three-dot button and choose <strong>Create backup</strong>. This option appears once you have at least one course.", "more-actions-menu"),
             ("Choose where to save or share the file, such as your cloud drive or an email to yourself.", None),
@@ -441,7 +456,7 @@ ARTICLES = [
         "notes": [
             "A backup holds your courses, progress, streak, Coins and settings.",
             "<strong>Restoring replaces</strong> the courses, stats and settings on the phone with what is in the file. Restore onto a new phone, or after a backup you are sure about.",
-            "Yaaddi keeps no copy of your data, and Android's automatic cloud backup is turned off for the app. The file you create is the backup, so keep it somewhere you can reach.",
+            "Yaaddi keeps no copy of your data. Android's automatic cloud backup is turned off for the app; on iPhone, your own iCloud or computer backup can include the app's data under Apple's privacy policy. The file you create is the portable backup, so keep it somewhere you can reach.",
             "A backup over 100 MB cannot be restored later, and the app warns you. Delete courses you no longer need or share them one by one.",
             "Uninstalling the app or clearing its storage deletes your data from the phone.",
         ],
@@ -454,7 +469,7 @@ ARTICLES = [
         "images": {
             "more-actions-menu": ("more-actions-menu.webp", "The Learn tab's three-dot menu in Yaaddi, with Create backup and Restore backup near the bottom"),
         },
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "update-a-course",
@@ -467,10 +482,10 @@ ARTICLES = [
             ("Tap <strong>Update</strong>. When it finishes you see <em>Course updated</em>: new content is in, and your review progress for anything unchanged was kept.", None),
         ],
         "notes": [
-            "When you open an installed course, Yaaddi also checks for a newer version, at most once a day per course. A banner says <em>An update is available for this course</em> with a <strong>View</strong> button.",
+            "When you open an installed course, Yaaddi also checks for a newer version, at most once a day per course. A banner says <em>An update is available for this course</em> with an <strong>Update</strong> button.",
             "If an update removes cards you have already studied, the app tells you how many and asks whether to continue, because their progress would be lost.",
             "For a course you imported from a file, use <strong>Update from file</strong> in the course's menu instead.",
-            "To update the Yaaddi app itself, use Google Play. A red dot on the Settings tab shows when a new version is available.",
+            "To update the Yaaddi app itself, use Google Play on Android or the App Store on iPhone. A red dot on the Settings tab shows when a new version is available.",
         ],
         "faq": [
             ("Do I lose my progress when a course updates?", "Not for cards that stay in the course. Only cards the update removes lose their progress, and you are warned first."),
@@ -479,13 +494,14 @@ ARTICLES = [
         "images": {
             "library": ("library.webp", "Yaaddi's Course Library, where installed courses show a Check for updates button"),
         },
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "export-a-course",
         "category": "your-data",
         "title": "How to share a course from Yaaddi",
         "summary": "Tap the three dots on a course card and choose Export. Yaaddi prepares a course file you can send to anyone. The shared file never includes your review progress.",
+        "description": "Share any course from Yaaddi by tapping the three dots on its card and choosing Export. Shared course files never include your progress.",
         "steps": [
             ("On the <strong>Learn</strong> tab, tap the three dots on the course card and choose <strong>Export</strong>.", "course-card-menu"),
             ("Choose <strong>Export</strong> to share the course as it is, or <strong>Export &amp; reset my progress</strong> to share it and also start the course over for yourself.", None),
@@ -509,29 +525,30 @@ ARTICLES = [
         "category": "your-data",
         "title": "Does Yaaddi work offline?",
         "summary": "Yes. After a course is installed, you can study it, take exams and track progress without a connection. Only the Course Library and course and app updates need the internet.",
+        "description": "Yes. Installed courses, exams, stats and course editing all work offline in Yaaddi. Only the Course Library and updates need the internet.",
         "sections": [
             ("What works offline", "<ul><li>Studying any installed course and answering every question type</li><li>Spaced-repetition reviews and practice cards</li><li>Exams and certificates</li><li>Stats, streaks, Coins and settings</li><li>Creating, editing and importing courses from files on your phone</li><li>Reading the privacy policy and terms inside the app</li></ul>"),
-            ("What needs a connection", "<ul><li>Opening the Course Library and installing a course</li><li>Checking for and installing course updates</li><li>Checking Google Play for a new version of the app</li><li>Pictures in an imported course that point to a web address</li></ul>"),
+            ("What needs a connection", "<ul><li>Opening the Course Library and installing a course</li><li>Checking for and installing course updates</li><li>Checking Google Play or the App Store for a new version of the app</li><li>Pictures in an imported course that point to a web address</li></ul>"),
         ],
         "notes": [
             "Install the courses you want while you are online. Then Yaaddi works on a flight, a commute or anywhere with no signal.",
             "Reading aloud uses your phone's own text-to-speech engine, so it does not need a connection either.",
         ],
         "faq": [
-            ("Do I need an account?", "No. There are no accounts. Your courses and progress are stored on your phone."),
         ],
-        "related": ["install-a-course", "privacy-and-your-data", "update-a-course"],
+        "related": ["is-yaaddi-free", "install-a-course", "privacy-and-your-data", "update-a-course"],
         "images": {},
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
     {
         "slug": "privacy-and-your-data",
         "category": "your-data",
         "title": "Where does Yaaddi store my data, and is it private?",
-        "summary": "Your courses, cards, progress, streaks, Coins and settings stay in a database on your phone. Yaaddi has no accounts, no ads, and no analytics or crash-reporting tools, and it does not read advertising IDs.",
+        "summary": "Your courses, cards, progress, streaks, Coins and settings stay in a database on your phone.",
+        "description": "Your Yaaddi courses, progress, streaks, Coins and settings stay on your phone. See what leaves it and which permissions the app asks for.",
         "sections": [
             ("What stays on your phone", "<p>Everything you create or earn: courses, cards, review history, streaks, Coins, settings, and any cover images or audio you add. The developer never receives it. Uninstalling the app or clearing its storage deletes it.</p>"),
-            ("What leaves your phone", "<ul><li><strong>Course Library and updates:</strong> the app downloads course lists and files from a public GitHub repository. GitHub sees your IP address and the files requested, as with any website. Yaaddi sends no identifier.</li><li><strong>App updates:</strong> on Android, the app asks Google Play whether a newer version exists.</li><li><strong>Report a problem:</strong> opens your email app with a message you can read before you send.</li><li><strong>Sharing:</strong> Share progress sends a picture only to the app you choose.</li></ul>"),
+            ("What leaves your phone", "<ul><li><strong>Course Library and updates:</strong> the app downloads course lists and files from a public GitHub repository. GitHub sees your IP address and the files requested, as with any website.</li><li><strong>App updates:</strong> on Android, the app asks Google Play whether a newer version exists; on iPhone, it asks Apple whether the App Store has a newer version.</li><li><strong>Web pictures in imported courses:</strong> if an imported course points to an image URL, the app requests it from that site.</li><li><strong>Report a problem:</strong> opens your email app with a message you can read before you send.</li><li><strong>Sharing:</strong> Share progress sends a picture only to the app you choose.</li></ul>"),
             ("Permissions", "<p>Notifications (optional, for study reminders) and photos (optional, for cover images). Files are read only through the system file picker. The app never asks for the camera or microphone.</p>"),
         ],
         "notes": [
@@ -542,9 +559,9 @@ ARTICLES = [
         "faq": [
             ("Can you delete my data?", "We hold no personal data about you, so there is nothing to delete on our side. To remove everything, uninstall the app or clear its storage. If you emailed a report and want it deleted, write to support@yaaddi.com."),
         ],
-        "related": ["backup-and-restore", "use-offline", "study-reminders"],
+        "related": ["is-yaaddi-free", "backup-and-restore", "use-offline", "study-reminders"],
         "images": {},
-        "updated": "2026-11-18",
+        "updated": "2026-12-24",
     },
 ]
 

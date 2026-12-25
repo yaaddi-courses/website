@@ -1,15 +1,15 @@
 # Yaaddi
 
-> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions, no ads and no account. Courses and progress stay on the phone.
+> Yaaddi is a free spaced-repetition learning app for Android and iPhone with ready-made courses, short questions. Courses and progress stay on the phone.
 
 Get the app: https://play.google.com/store/apps/details?id=com.yaaddi.app
 Get the app on iPhone: https://apps.apple.com/app/id6839473485
 
 ## Help center
 
-- [Is Yaaddi free?](https://yaaddi.com/help/is-yaaddi-free/): Yes. Yaaddi is free on Google Play and the App Store, has no ads and needs no account. The courses in the Course Library are free too.
+- [Is Yaaddi free?](https://yaaddi.com/help/is-yaaddi-free/): Yes. Yaaddi is free on Google Play and the App Store. The courses in the Course Library are free too.
 - [How to install a course in Yaaddi](https://yaaddi.com/help/install-a-course/): Open the Course Library from the Learn tab, find a course and tap Install. The course downloads to your phone and appears on the Learn tab, ready to study offline.
-- [How to import a course file into Yaaddi](https://yaaddi.com/help/import-a-course/): On the Learn tab, tap the three-dot menu, choose Import a course and pick a course file. Yaaddi accepts a course .json file or a course .zip file.
+- [How to import a course file into Yaaddi](https://yaaddi.com/help/import-a-course/): On the Learn tab, tap the three-dot menu, choose Import a course and pick a course file. Yaaddi accepts a Yaaddi course file (.yaaddi), a course .json file or a course .zip file.
 - [How to create your own course in Yaaddi](https://yaaddi.com/help/create-a-course/): Tap the three-dot menu on the Learn tab, choose Create a course, give it a title and save it. Then add decks and manage their cards.
 - [How to organize, sort and delete courses in Yaaddi](https://yaaddi.com/help/organize-courses/): Use the three-dot menu on the Learn tab to make groups and sort courses, and the menu on each course card to move it to a group, edit it or delete it.
 - [How to skip what you already know in a Yaaddi course](https://yaaddi.com/help/skip-what-you-know/): Open the course map and tap the lightning button, labeled "What do you know?". Answer a few questions for about five minutes and Yaaddi marks the decks you know so you only study what is new.
@@ -26,9 +26,18 @@ Get the app on iPhone: https://apps.apple.com/app/id6839473485
 - [How to update a course in Yaaddi](https://yaaddi.com/help/update-a-course/): Open the Course Library, find Installed courses and tap Check for updates, then Update. Progress on cards that did not change is kept.
 - [How to share a course from Yaaddi](https://yaaddi.com/help/export-a-course/): Tap the three dots on a course card and choose Export. Yaaddi prepares a course file you can send to anyone. The shared file never includes your review progress.
 - [Does Yaaddi work offline?](https://yaaddi.com/help/use-offline/): Yes. After a course is installed, you can study it, take exams and track progress without a connection. Only the Course Library and course and app updates need the internet.
-- [Where does Yaaddi store my data, and is it private?](https://yaaddi.com/help/privacy-and-your-data/): Your courses, cards, progress, streaks, Coins and settings stay in a database on your phone. Yaaddi has no accounts, no ads, and no analytics or crash-reporting tools, and it does not read advertising IDs.
+- [Where does Yaaddi store my data, and is it private?](https://yaaddi.com/help/privacy-and-your-data/): Your courses, cards, progress, streaks, Coins and settings stay in a database on your phone.
 
 ## Other
 
+- [Screenshots by topic](https://yaaddi.com/gallery/): real app screens of flashcards and quiz questions, grouped by course topic.
+- [General knowledge pictures flashcards](https://yaaddi.com/gallery/general-knowledge-flashcards/): Landmarks, animals, planets and spacecraft, one picture and one question at a time.
+- [World geography flashcards](https://yaaddi.com/gallery/world-geography-flashcards/): Flags, continents, oceans and map terms, in several kinds of question.
+- [Ontario G1 driving flashcards](https://yaaddi.com/gallery/ontario-g1-flashcards/): Signs, lights, road markings and licensing stages for the Ontario G1 knowledge test.
+- [English words and idioms flashcards](https://yaaddi.com/gallery/english-words-and-idioms-flashcards/): First words with pictures and sound, and common idioms with a cartoon for each.
+- [Coding flashcards](https://yaaddi.com/gallery/coding-flashcards/): Read code, fill the gap, predict the output and put steps in order.
+- [Excel flashcards](https://yaaddi.com/gallery/excel-flashcards/): Spreadsheet pictures, formulas and tools.
+- [Wilderness survival flashcards](https://yaaddi.com/gallery/wilderness-survival-flashcards/): Shelter, fire, cold weather and gear, with a photo to remember each.
+- [Work and life skills flashcards](https://yaaddi.com/gallery/work-and-life-skills-flashcards/): Interviews, marketing, habits, scam terms and civics.
 - [Courses](https://courses.yaaddi.com/): every free course with its list of decks
-- [Privacy](https://yaaddi.com/privacy/)
+- [Privacy](https://yaaddi.com/privacy/): How yaaddi.com handles optional consent-based Google Analytics and how the app keeps data on the phone.

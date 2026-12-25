@@ -102,5 +102,5 @@ Use the same one-line description and the link `https://yaaddi.com/` in the Goog
 - One `<h1>`, title under 60 characters, description under 160.
 - Every image has `alt` text and `width`/`height`.
 - JSON-LD parses; FAQ text matches the page.
-- Claims match the app and its privacy policy (free, no ads, no account, offline after install).
+- Claims match the app and its privacy policy (free, offline after install). Never state that Yaaddi needs no account, shows no ads or does no tracking.
 - No inline scripts or styles (the page sets a strict Content-Security-Policy).

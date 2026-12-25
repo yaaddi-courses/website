@@ -41,7 +41,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .related a { transition: none; }
+  .btn:hover { transform: none; }
+}
 
 body {
   margin: 0;
@@ -65,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { left: 8px; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
 .brand img { border-radius: 10px; }
@@ -110,6 +115,8 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; letter-spacing: -0.01em; }
 .shots figure { margin: 0; text-align: center; }
 .shots img { width: min(270px, 70vw); margin: 0 auto 14px; border-radius: 28px; border: 8px solid var(--frame); box-shadow: var(--shadow); }
 .shots figcaption { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.shots figcaption strong { color: var(--text); }
+.shots-more { margin: 28px 0 0; text-align: center; }
 
 .columns { display: grid; gap: 28px; margin-bottom: 28px; }
 .plain { list-style: none; padding: 0; margin: 0; }
@@ -126,7 +133,7 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .final { text-align: center; padding: 80px 0; background: var(--accent-soft); border-top: 1px solid var(--border); }
 .final p { margin: 0 0 22px; color: var(--muted); }
 
-.site-footer { padding: 36px 0 44px; font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--border); }
+.site-footer { padding: 36px 0 84px; font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--border); }
 .foot { display: grid; gap: 12px; }
 .foot p { margin: 0; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
